@@ -99,6 +99,8 @@ Backend tests generate synthetic documents and exercise process termination, des
 
 Actual results, baseline lint failures and platform gaps are in [Phase 3 validation](docs/phase3-validation.md). These are local checks, not deployment success.
 
+For the pre-Phase-3 baseline audit, see [source-backed claims](docs/source-backed-claims.md).
+
 ## Rollout and licensing
 
 The backend Docker command uses one API worker with four threads, so an occupied PDF slot can coexist with overload/health requests. It sets a 75-second graceful shutdown allowance for the default 60-second job deadline. Changing deadlines requires reviewing server/proxy/container shutdown settings together. Configure shared rate limiting before relying on an installation-wide IP quota across multiple API processes.
